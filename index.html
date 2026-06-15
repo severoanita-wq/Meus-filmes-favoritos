@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineStream &mdash; Filmes Disney</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <button class="btn-menu" id="btnMenu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="brand">
+        <svg class="brand__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="18" fill="#e63946"/>
+          <polygon points="14,10 28,18 14,26" fill="#fff"/>
+        </svg>
+        <span class="brand__name">CineStream</span>
+      </a>
+    </div>
+
+    <div class="navbar__center">
+      <form class="search-form" id="searchForm" onsubmit="return false;">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Pesquisar filmes..."
+          autocomplete="off"
+        />
+        <button type="submit" class="search-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="navbar__right">
+      <button class="btn-icon" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="avatar" title="Meu perfil">R</div>
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__item sidebar__item--active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Início</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Em Destaque</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Biblioteca</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>Sobre</span>
+      </a>
+      <hr class="sidebar__divider"/>
+      <p class="sidebar__section-title">Categorias</p>
+      <a href="#" class="sidebar__item" data-filter="animacao">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+        <span>Animação</span>
+      </a>
+      <a href="#" class="sidebar__item" data-filter="aventura">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+        <span>Aventura</span>
+      </a>
+      <a href="#" class="sidebar__item" data-filter="fantasia">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+        <span>Fantasia</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main" id="mainContent">
+
+    <!-- MODAL DE REPRODUÇÃO -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modal">
+        <button class="modal__close" id="modalClose" aria-label="Fechar">&times;</button>
+        <div class="modal__video-wrap">
+          <iframe
+            id="movieIframe"
+            src=""
+            title="Reprodutor de Filme"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="modal__info">
+          <h2 class="modal__title" id="modalTitle"></h2>
+          <div class="modal__meta" id="modalMeta"></div>
+          <p class="modal__desc" id="modalDesc"></p>
+          <div class="modal__tags" id="modalTags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO BANNER -->
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/3/31/Tangled_poster.jpg/220px-Tangled_poster.jpg"
+        alt="Enrolados Banner"
+        class="hero__bg"
+        onerror="this.src='enrolados-poster.jpg'"
+      />
+      <div class="hero__content">
+        <span class="hero__badge">&#9733; Destaque</span>
+        <h1 class="hero__title">Enrolados</h1>
+        <p class="hero__subtitle">2010 &bull; Animação &bull; Aventura &bull; Fantasia</p>
+        <p class="hero__desc">
+          A jovem Rapunzel foi mantida presa em uma torre por toda a sua vida.
+          Quando o ladrão Flynn Rider se refugia em sua torre, ela o convence a
+          guiá-la até o reino para ver as lanternas flutuantes que aparecem todo
+          ano no dia do seu aniversário.
+        </p>
+        <div class="hero__actions">
+          <button class="btn-play" onclick="openModal(0)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            Assistir Agora
+          </button>
+          <button class="btn-more" onclick="openModal(0)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Mais Informações
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTROS / CHIPS -->
+    <section class="filters" id="filters">
+      <button class="chip chip--active" data-filter="todos">Todos</button>
+      <button class="chip" data-filter="animacao">Animação</button>
+      <button class="chip" data-filter="aventura">Aventura</button>
+      <button class="chip" data-filter="fantasia">Fantasia</button>
+      <button class="chip" data-filter="musical">Musical</button>
+      <button class="chip" data-filter="familia">Família</button>
+    </section>
+
+    <!-- GRADE DE FILMES -->
+    <section class="section">
+      <h2 class="section__title">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Filmes em Destaque
+      </h2>
+      <div class="grid" id="moviesGrid"></div>
+    </section>
+
+    <!-- SEÇÃO RELACIONADOS -->
+    <section class="section">
+      <h2 class="section__title">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+        Você Também Pode Gostar
+      </h2>
+      <div class="grid" id="relatedGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2024 CineStream &mdash; Todos os direitos reservados. Conteúdo exibido via YouTube Embed.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
